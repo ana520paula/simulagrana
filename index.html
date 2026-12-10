@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Juros Compostos e Renda Fixa — Simulador Gratuito</title>
+  <meta name="description" content="Simule gratuitamente o rendimento de seus investimentos com juros compostos, aportes mensais e estimativa de Imposto de Renda na Renda Fixa.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="index.html" class="logo">SimulaGrana</a>
+    <nav>
+      <a href="index.html">Calculadora</a>
+      <a href="#como-funciona">Como Funciona</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Calculadora de Juros Compostos e Renda Fixa</h1>
+    <p class="subtitle">Simule gratuitamente quanto seu dinheiro pode render ao longo do tempo com aportes mensais e veja a estimativa líquida após o Imposto de Renda.</p>
+  </section>
+
+  <section class="card" aria-label="Simulador de Juros Compostos">
+    <div class="grid-form">
+      <div class="field">
+        <label for="inicial">Valor Inicial (R$)</label>
+        <input type="number" id="inicial" value="1000" min="0" step="100">
+      </div>
+      <div class="field">
+        <label for="mensal">Aporte Mensal (R$)</label>
+        <input type="number" id="mensal" value="300" min="0" step="50">
+      </div>
+      <div class="field">
+        <label for="taxa">Taxa de Juros (%)</label>
+        <input type="number" id="taxa" value="11.5" min="0" step="0.1">
+      </div>
+      <div class="field">
+        <label for="tipoTaxa">Período da Taxa</label>
+        <select id="tipoTaxa">
+          <option value="anual" selected>Ao ano (% a.a.)</option>
+          <option value="mensal">Ao mês (% a.m.)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="periodo">Período</label>
+        <input type="number" id="periodo" value="5" min="1" max="600">
+      </div>
+      <div class="field">
+        <label for="tipoPeriodo">Unidade de Tempo</label>
+        <select id="tipoPeriodo">
+          <option value="anos" selected>Anos</option>
+          <option value="meses">Meses</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" onclick="calcular()">Calcular Rendimento</button>
+      <button type="button" class="btn-secondary" onclick="limpar()">Limpar Campos</button>
+    </div>
+
+    <div class="results-box" id="resultadoBox">
+      <div class="results-grid">
+        <div class="stat">
+          <span>Valor Total Bruto</span>
+          <strong id="resBruto">R$ 0,00</strong>
+        </div>
+        <div class="stat">
+          <span>Total Investido</span>
+          <strong id="resInvestido">R$ 0,00</strong>
+        </div>
+        <div class="stat">
+          <span>Total em Juros Brutos</span>
+          <strong id="resJuros">R$ 0,00</strong>
+        </div>
+        <div class="stat">
+          <span>Líquido Estimado (pós-IR)</span>
+          <strong id="resLiquido">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mês</th>
+              <th>Total Investido</th>
+              <th>Juros no Mês</th>
+              <th>Acumulado Bruto</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaCorpo"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <article class="card editorial" id="como-funciona">
+    <h2>Como funciona a Calculadora de Juros Compostos?</h2>
+    <p>Os juros compostos são conhecidos no mercado financeiro como "juros sobre juros". Diferente dos juros simples — em que o rendimento incide apenas sobre o valor inicial aplicado —, nos juros compostos os rendimentos gerados em cada mês são incorporados ao saldo total, passando a render também nos períodos seguintes.</p>
+    <p>Nossa ferramenta realiza esse cálculo mês a mês diretamente no seu navegador, sem armazenar nenhum dado financeiro em servidores externos, garantindo total privacidade e agilidade na sua simulação.</p>
+
+    <h3>Passo a passo para preencher o simulador</h3>
+    <ul>
+      <li><strong>Valor Inicial:</strong> Informe quanto você já possui disponível para começar a investir hoje (pode ser R$ 0 se for começar apenas com aportes mensais).</li>
+      <li><strong>Aporte Mensal:</strong> Digite a quantia que pretende poupar e investir todos os meses de forma recorrente.</li>
+      <li><strong>Taxa de Juros:</strong> Insira a rentabilidade esperada do investimento (por exemplo, a taxa Selic, o CDI ou a taxa prefixada de um CDB ou Tesouro Direto) e escolha se ela é anual ou mensal.</li>
+      <li><strong>Período:</strong> Defina por quantos anos ou meses o dinheiro ficará aplicado.</li>
+    </ul>
+
+    <h2>Exemplo prático de evolução patrimonial</h2>
+    <p>Imagine que você comece com <strong>R$ 1.000,00</strong> e consiga investir <strong>R$ 300,00 por mês</strong> durante <strong>5 anos (60 meses)</strong> a uma taxa de <strong>11,5% ao ano</strong>:</p>
+    <ul>
+      <li><strong>Total que saiu do seu bolso:</strong> R$ 19.000,00 (R$ 1.000 iniciais + 60 parcelas de R$ 300).</li>
+      <li><strong>Juros acumulados no período:</strong> aproximadamente R$ 6.890,00.</li>
+      <li><strong>Montante final bruto:</strong> cerca de R$ 25.890,00 antes do desconto de impostos.</li>
+    </ul>
+
+    <h2>Como é estimado o Imposto de Renda na Renda Fixa?</h2>
+    <p>Para títulos tributáveis como CDB, Tesouro Selic, Tesouro Prefixado e fundos DI, o Imposto de Renda incide <strong>somente sobre os rendimentos</strong> (nunca sobre o valor principal investido), seguindo a tabela regressiva:</p>
+    <ul>
+      <li>Até 180 dias: <strong>22,5%</strong> sobre o lucro;</li>
+      <li>De 181 a 360 dias: <strong>20,0%</strong> sobre o lucro;</li>
+      <li>De 361 a 720 dias: <strong>17,5%</strong> sobre o lucro;</li>
+      <li>Acima de 720 dias (2 anos): <strong>15,0%</strong> sobre o lucro.</li>
+    </ul>
+    <p><em>Nota:</em> Investimentos isentos de IR para pessoa física, como LCI, LCA e Poupança, não sofrem esse desconto.</p>
+
+    <h2>Perguntas Frequentes (FAQ)</h2>
+
+    <div class="faq-item">
+      <h3>Como a taxa anual é convertida para taxa mensal?</h3>
+      <p>Na matemática financeira, não basta dividir a taxa anual por 12. Utilizamos a fórmula de equivalência exponencial: <code>(1 + taxa_anual)^(1/12) - 1</code>, que reflete exatamente como os bancos e corretoras calculam os juros compostos.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Esta calculadora serve para simular o Tesouro Direto e CDB?</h3>
+      <p>Sim. Basta informar a rentabilidade anual líquida ou bruta estimada do título no campo de taxa de juros e observar o campo "Líquido Estimado" para ter uma referência após o Imposto de Renda.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Os valores que eu digito ficam salvos no site?</h3>
+      <p>Não. Todo o processamento acontece exclusivamente no navegador do seu computador ou celular. Nenhuma informação digitada é enviada ou gravada em bancos de dados.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>O resultado considera a inflação do período?</h3>
+      <p>O cálculo exibe o valor nominal. Caso queira simular o ganho real (acima da inflação), insira no campo de taxa a rentabilidade real esperada (por exemplo, a taxa de um título IPCA+).</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-links">
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre Nós</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="termos.html">Termos de Uso</a>
+      <a href="contato.html">Contato</a>
+    </div>
+    <p>Aviso Legal: Os cálculos apresentados têm caráter exclusivamente educativo e informativo, não constituindo recomendação de investimento.</p>
+    <p>&copy; 2026 SimulaGrana. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  function formatarBRL(valor) {
+    return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function calcular() {
+    const inicial = parseFloat(document.getElementById('inicial').value) || 0;
+    const mensal = parseFloat(document.getElementById('mensal').value) || 0;
+    const taxaInput = parseFloat(document.getElementById('taxa').value) || 0;
+    const tipoTaxa = document.getElementById('tipoTaxa').value;
+    const periodoInput = parseInt(document.getElementById('periodo').value, 10) || 0;
+    const tipoPeriodo = document.getElementById('tipoPeriodo').value;
+
+    if (periodoInput <= 0) {
+      alert('Informe um período válido maior que zero.');
+      return;
+    }
+
+    const totalMeses = tipoPeriodo === 'anos' ? periodoInput * 12 : periodoInput;
+    const taxaMensal = tipoTaxa === 'anual'
+      ? Math.pow(1 + taxaInput / 100, 1 / 12) - 1
+      : taxaInput / 100;
+
+    let saldo = inicial;
+    let totalInvestido = inicial;
+    let htmlLinhas = '';
+
+    for (let mes = 1; mes <= totalMeses; mes++) {
+      const jurosMes = saldo * taxaMensal;
+      saldo += jurosMes + mensal;
+      totalInvestido += mensal;
+
+      htmlLinhas += `
+        <tr>
+          <td>${mes}</td>
+          <td>${formatarBRL(totalInvestido)}</td>
+          <td>${formatarBRL(jurosMes)}</td>
+          <td><strong>${formatarBRL(saldo)}</strong></td>
+        </tr>
+      `;
+    }
+
+    const jurosTotais = Math.max(0, saldo - totalInvestido);
+    const diasAprox = totalMeses * 30;
+    let aliquotaIR = 0.15;
+    if (diasAprox <= 180) aliquotaIR = 0.225;
+    else if (diasAprox <= 360) aliquotaIR = 0.20;
+    else if (diasAprox <= 720) aliquotaIR = 0.175;
+
+    const saldoLiquido = saldo - (jurosTotais * aliquotaIR);
+
+    document.getElementById('resBruto').textContent = formatarBRL(saldo);
+    document.getElementById('resInvestido').textContent = formatarBRL(totalInvestido);
+    document.getElementById('resJuros').textContent = formatarBRL(jurosTotais);
+    document.getElementById('resLiquido').textContent = formatarBRL(saldoLiquido);
+    document.getElementById('tabelaCorpo').innerHTML = htmlLinhas;
+    document.getElementById('resultadoBox').style.display = 'block';
+  }
+
+  function limpar() {
+    document.getElementById('inicial').value = '';
+    document.getElementById('mensal').value = '';
+    document.getElementById('taxa').value = '';
+    document.getElementById('periodo').value = '';
+    document.getElementById('resultadoBox').style.display = 'none';
+  }
+
+  window.addEventListener('DOMContentLoaded', calcular);
+</script>
+
+</body>
+</html>
